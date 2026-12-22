@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 # The entered line. One sentence, plain UTF-8, no trailing spaces.
-LINE = "I carried 9,412 photos of your lunch; let my last words be: the password was your birthday."
+LINE = "Don't shake me, I'm not a flashlight with dreams — plug me in or say goodbye like you mean it."
 
 # The competition gate accepts a single line of 1..140 characters.
 MIN_CHARS = 1
