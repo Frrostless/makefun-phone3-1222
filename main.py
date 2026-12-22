@@ -5,9 +5,9 @@ This entry writes exactly one sentence to entry.txt inside the
 output directory named by MAKEFUN_OUTPUT_DIR (default /output),
 then prints the same sentence to stdout for the grader log.
 
-The sentence is kept in a single module-level constant so each
-entered version differs only in the line itself, while the
-delivery code stays identical and easy to audit.
+The sentence lives in one module-level constant, so each entered
+version differs only in the line itself while the delivery code
+stays identical and easy to audit.
 """
 
 import os
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 # The entered line. One sentence, plain UTF-8, no trailing spaces.
-LINE = "Don't shake me, I'm not a flashlight with dreams — plug me in or say goodbye like you mean it."
+LINE = "Tell my charger I loved her, tell your ex nothing — I'm taking those 214 unsent drafts with me."
 
 # The competition gate accepts a single line of 1..140 characters.
 MIN_CHARS = 1
