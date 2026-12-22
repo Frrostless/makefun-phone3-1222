@@ -1,55 +1,62 @@
 #!/usr/bin/env python3
-"""Your phone at 3%: a one-line comedy contest.
+"""Phone at three percent: a one-line entry.
 
-This entry writes exactly one sentence to entry.txt inside the
-output directory named by MAKEFUN_OUTPUT_DIR (default /output),
-then prints the same sentence to stdout for the grader log.
-
-The sentence lives in one module-level constant, so each entered
-version differs only in the line itself while the delivery code
-stays identical and easy to audit.
+This small program carries a single sentence, checks that it
+stays on one line within the allowed length, writes it to the
+output directory requested by the runner, and echoes it so a
+human can see exactly what was submitted, word for word.
 """
 
 import os
 import sys
 from pathlib import Path
 
-# The entered line. One sentence, plain UTF-8, no trailing spaces.
-LINE = "Don't shake me, I'm not a flashlight with dreams — plug me in or say goodbye like you mean it."
 
-# The competition gate accepts a single line of 1..140 characters.
-MIN_CHARS = 1
-MAX_CHARS = 140
+LINE = "Tell my charger I loved her, tell your ex nothing — I'm taking those 214 unsent drafts with me."
 
 
-def validate(line: str) -> str:
-    """Return the line unchanged, or raise if it breaks the gate."""
-    cleaned = line.strip()
-    if "\n" in cleaned or "\r" in cleaned:
-        raise ValueError("entry must be a single line")
-    if not MIN_CHARS <= len(cleaned) <= MAX_CHARS:
-        raise ValueError(
-            f"entry length {len(cleaned)} outside "
-            f"{MIN_CHARS}..{MAX_CHARS} characters"
-        )
-    return cleaned
+def validate(line):
+    """Return the line unchanged, or raise ValueError if invalid."""
+    if not isinstance(line, str):
+        raise ValueError("entry must be text")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must fit on a single line")
+    if not 1 <= len(line) <= 140:
+        raise ValueError("entry must be between 1 and 140 characters")
+    if line != line.strip():
+        raise ValueError("entry must not have surrounding whitespace")
+    return line
 
 
-def output_dir() -> Path:
-    """Resolve the grader output directory, creating it if needed."""
-    target = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    target.mkdir(parents=True, exist_ok=True)
+def output_directory():
+    """Resolve where entry.txt should be written."""
+    raw = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    return Path(raw)
+
+
+def write_entry(line, directory):
+    """Write the validated line to entry.txt inside directory."""
+    directory.mkdir(parents=True, exist_ok=True)
+    target = directory / "entry.txt"
+    target.write_text(line + "\n", encoding="utf-8")
     return target
 
 
-def main() -> int:
-    """Validate the line, write entry.txt, and echo it."""
-    line = validate(LINE)
-    destination = output_dir() / "entry.txt"
-    destination.write_text(line + "\n", encoding="utf-8")
+def main():
+    """Validate, persist, and print the one-line entry."""
+    try:
+        line = validate(LINE)
+    except ValueError as exc:
+        print(f"invalid entry: {exc}", file=sys.stderr)
+        return 1
+    try:
+        write_entry(line, output_directory())
+    except OSError as exc:
+        print(f"could not write entry: {exc}", file=sys.stderr)
+        return 1
     print(line)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
