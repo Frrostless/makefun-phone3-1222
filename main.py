@@ -4,15 +4,14 @@
 This small program carries a single sentence, checks that it
 stays on one line within the allowed length, writes it to the
 output directory requested by the runner, and echoes it so a
-human can see exactly what was submitted, word for word.
-"""
+human can see exactly what was submitted, word for word. (v2)"""
 
 import os
 import sys
 from pathlib import Path
 
 
-LINE = "Tell my charger I loved her, tell your ex nothing — I'm taking those 214 unsent drafts with me."
+LINE = 'At 3% I can save your boarding pass or your dignity; choose fast, the group chat already saw the photo.'
 
 
 def validate(line):
